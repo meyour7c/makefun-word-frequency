@@ -9,7 +9,8 @@ function solve(data) {
     if (i === length || data[i] <= 32) {
       if (i > start) {
         const word = data.toString('ascii', start, i);
-        counts.set(word, (counts.get(word) || 0) + 1);
+        const previous = counts.get(word);
+        counts.set(word, previous === undefined ? 1 : previous + 1);
       }
       start = i + 1;
     }
